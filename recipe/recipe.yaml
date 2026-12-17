@@ -19,6 +19,8 @@ source:
   patches:
     # programs linking the static libsim_utils.a need readline (qp_gtk_window.c); proposed upstream
     - readline-gtk.patch
+    # hdf5 >= 2.3 (mpi): request C so its config finds MPI::MPI_C for hdf5-shared
+    - hdf5-mpi-c.patch
 
 build:
   # prioritize the nompi variant via build number
