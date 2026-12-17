@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: bmad
-  version: "20261128-0"
+  version: "20261217-0"
   safe_version: ${{ version | replace("-", ".") }}
   build: 0
   # mpi variants get a build string so packages can depend on them explicitly:
@@ -15,10 +15,12 @@ package:
 
 source:
   url: https://github.com/bmad-sim/bmad-ecosystem/releases/download/${{ version }}/bmad_dist.tar.gz
-  sha256: dd1eb92f1dafc67192ea6916093c023ff50a58f4b534601ade526042cf7ebd41
+  sha256: 3cae1473cae412cb390e6fef8f0d6f6b548cb59aa6157eacedb879d6f436d32e
   patches:
     # programs linking the static libsim_utils.a need readline (qp_gtk_window.c); proposed upstream
     - readline-gtk.patch
+    # hdf5 >= 2.3 (mpi): request C so its config finds MPI::MPI_C for hdf5-shared
+    - hdf5-mpi-c.patch
 
 build:
   # prioritize the nompi variant via build number
@@ -46,7 +48,7 @@ requirements:
       then: gnuconfig
     - libtool
     - m4
-    - pkg-config
+    - pkgconf
     - if: osx
       then:
         - llvm-openmp
