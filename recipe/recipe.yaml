@@ -46,7 +46,7 @@ requirements:
       then: gnuconfig
     - libtool
     - m4
-    - pkg-config
+    - pkgconf
     - if: osx
       then:
         - llvm-openmp
