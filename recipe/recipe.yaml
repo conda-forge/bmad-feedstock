@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: bmad
-  version: "20261217-0"
+  version: "20270101-0"
   safe_version: ${{ version | replace("-", ".") }}
   build: 0
   # mpi variants get a build string so packages can depend on them explicitly:
@@ -15,7 +15,7 @@ package:
 
 source:
   url: https://github.com/bmad-sim/bmad-ecosystem/releases/download/${{ version }}/bmad_dist.tar.gz
-  sha256: 3cae1473cae412cb390e6fef8f0d6f6b548cb59aa6157eacedb879d6f436d32e
+  sha256: 66e8fe5cb1155895728fa7386fe6482fbe63a991d7cc2bcc0a2a67d1a01bfa07
   patches:
     # programs linking the static libsim_utils.a need readline (qp_gtk_window.c); proposed upstream
     - readline-gtk.patch
